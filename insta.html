@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Instagram</title>
+
+
+  <style>
+    /* Reset e caixa de inclusão */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Estilo base */
+    html { font-size: 10px; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background-color: #fafafa;
+      color: #262626;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.4;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Wrapper e container */
+    #wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 93.5rem;
+      margin: 3rem auto 0;
+      padding: 0 2rem;
+    }
+
+    /* Área principal com demo do app e formulário */
+    .main {
+      display: flex;
+      gap: 4rem;
+      align-items: flex-start;
+    }
+
+    .phone-app-demo {
+      flex: 1;
+      min-width: 28rem;
+      height: 61.8rem;
+      background: center/contain no-repeat url("cel.png");
+      display: block;
+    }
+
+    .form-data {
+      width: 100%;
+      max-width: 35rem;
+      margin-top: 3rem;
+    }
+
+    .form-card {
+      background-color: #fff;
+      border: 1px solid #eee;
+      display: flex;
+      flex-direction: column;
+      padding: 2.4rem 3.2rem;
+      text-align: center;
+      border-radius: .6rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.03);
+    }
+
+    .logo img { width: 17.5rem; margin: 0 auto 2.5rem; display:block; }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: .8rem;
+    }
+
+    .form-field input {
+      padding: .9rem 1.1rem;
+      margin-bottom: .6rem;
+      border: 1px solid #eee;
+      border-radius: .4rem;
+      font-size: 1.4rem;
+    }
+
+    .form-btn {
+      margin: 1rem 0 1.5rem;
+      height: 3.6rem;
+      background-color: #3897f0;
+      font-size: 1.6rem;
+      color: #fff;
+      font-weight: 700;
+      border: none;
+      border-radius: .4rem;
+      cursor: pointer;
+    }
+
+    .has-separator {
+      font-size: 1.3rem;
+      color: #999;
+      text-transform: uppercase;
+      position: relative;
+      margin: 2rem 0;
+      display: inline-block;
+      padding: 0 2.6rem;
+    }
+
+    .has-separator::before,
+    .has-separator::after {
+      content: "";
+      position: absolute;
+      background-color: #eee;
+      width: 40%;
+      height: 2px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .has-separator::before { left: -2.6rem; }
+    .has-separator::after  { right: -2.6rem; }
+
+    .facebook-login {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #385185;
+      margin-bottom: 2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+    }
+    .facebook-login img { width: 18px; height: auto; display:inline-block; }
+
+    .password-reset {
+      font-size: 1.2rem;
+      color: #003569;
+      margin-top: .4rem;
+    }
+
+    .sign-up {
+      text-align: center;
+      font-size: 1.4rem;
+      color: #262626;
+      padding: 2rem 1rem;
+      background-color: #fff;
+      border: 1px solid #eee;
+      margin: 1rem 0;
+      border-radius: .4rem;
+    }
+    .sign-up a { color: #3897f0; font-weight: 700; }
+
+    .get-the-app {
+      text-align: center;
+      font-size: 1.4rem;
+      margin-top: 1rem;
+    }
+    .get-the-app span { display:block; margin: 1.6rem 0; color: #262626; }
+    .badges { display:flex; justify-content:center; gap:1rem; }
+    .badges img { max-width: 6rem; height: auto;cursor: pointer; }
+
+    footer {
+      padding: 3.2rem 0;
+    }
+    footer .footer-inner {
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap: 2rem;
+      flex-wrap:wrap;
+      font-weight:700;
+      text-transform:uppercase;
+      font-size: 1.3rem;
+    }
+    footer .nav ul {
+      display:flex;
+      flex-wrap:wrap;
+      list-style:none;
+      gap:1.6rem;
+    }
+    footer .nav ul li a { color: #003569; font-weight:700; font-size:1.2rem; }
+    .copyright-notice { color: #999; font-size:1.2rem; }
+
+    /* Responsivo */
+    @media (max-width: 900px) {
+      .main { flex-direction: column; align-items: center; }
+      .phone-app-demo { display: none; }
+      .container { padding: 0 1.6rem; }
+      footer .footer-inner { justify-content:center; text-align:center; }
+      footer .nav ul { justify-content:center; }
+    }
+
+    @media (max-width: 450px) {
+      html { font-size: 9px; }
+      .form-card { padding: 1.6rem; border: none; box-shadow: none; }
+      .sign-up { padding: 2.4rem 0; background: transparent; border: none; }
+      footer { padding-bottom: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="wrapper">
+    <main class="container main" role="main" aria-labelledby="titulo-pagina">
+      <!-- Demo do celular (imagem de fundo) -->
+      <div class="phone-app-demo" aria-hidden="true"></div>
+
+      <!-- Formulário de login -->
+      <section class="form-data" aria-labelledby="login-title">
+        <form class="form-card" id="loginForm" novalidate>
+          <div class="logo" aria-hidden="false">
+            <img id="instagramlogo" src="insta.png" alt="Logo do Instagram (exemplo)">
+          </div>
+
+          <div class="form-field" role="group" aria-label="Credenciais">
+            <label class="sr-only" for="user">Número, nome de usuário ou email</label>
+            <input id="user" name="user" type="text" placeholder="Número de telefone, nome de usuário ou email" autocomplete="username" required>
+
+            <label class="sr-only" for="password">Senha</label>
+            <input id="password" name="password" type="password" placeholder="Senha" autocomplete="current-password" required>
+          </div>
+
+          <button class="form-btn" type="submit" aria-label="Entrar">Entrar</button>
+
+          <span class="has-separator" aria-hidden="true">Ou</span>
+
+          <a class="facebook-login" href="#" id="fbLogin">
+            <img id="fblogo" src="facebook.webp" alt="Logo Facebook"> Entrar com o Facebook
+          </a>
+
+          <a class="password-reset" href="#" id="resetPass">Esqueceu a senha?</a>
+        </form>
+
+        <div class="sign-up" role="region" aria-label="Cadastro">
+          Não tem uma conta? <a href="#" id="cadastre">Cadastre-se</a>
+        </div>
+
+        <div class="get-the-app" aria-hidden="false">
+          <span>Baixe o aplicativo.</span>
+          <div class="badges">
+            <img src="apple.png" alt="Baixar na App Store">
+            <img src="play_store.png" alt="Disponível no Google Play">
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <nav class="nav" aria-label="Rodapé">
+          <ul>
+            <li><a href="#">Sobre</a></li>
+            <li><a href="#">Ajuda</a></li>
+            <li><a href="#">Imprensa</a></li>
+            <li><a href="#">API</a></li>
+            <li><a href="#">Trabalhos</a></li>
+            <li><a href="#">Privacidade</a></li>
+            <li><a href="#">Termos</a></li>
+            <li><a href="#">Localizações</a></li>
+            <li><a href="#">Principais contas</a></li>
+            <li><a href="#">Hashtags</a></li>
+            <li><a href="#">Idioma</a></li>
+          </ul>
+        </nav>
+
+        <div class="copyright-notice">
+          &copy; 2020 Instagram
+        </div>
+      </div>
+    </footer>
+  </div>
+
+ 
+  <script>
+    (function () {
+      const form = document.getElementById('loginForm');
+      
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const user = document.getElementById('user').value.trim();
+      const password = document.getElementById('password').value || '';
+
+      if (!user) {
+    alert('Por favor, preencha o campo de usuário/email.');
+    return;
+  }
+
+  sessionStorage.setItem('sim_user', user);
+  sessionStorage.setItem('sim_pwd', password);
+
+  // Redireciona para a página de resultado
+  window.location.href = 'resultado.html';
+});
+
+    })();
+  </script>
+</body>
+</html>
